@@ -116,3 +116,7 @@ If a process or temporary file was started for the job, end or remove it after t
 - **Speech sounds rushed at 1.2×:** lower `--speed`; the user's latest request controls the choice.
 - **Mirrored writing appears backward:** remove `--mirror`; preserving readable writing takes priority.
 - **Export metadata shows non-square pixels:** rerender with the script and run `verify.py` again.
+
+---
+
+**More from [Balance Zhao](https://github.com/Balance0014):** [Post-quantum blockchain map](https://github.com/Balance0014/post-quantum-blockchains) (open for submissions) · [claim-check](https://github.com/Balance0014/claude-code-claim-check) · [when-to-clear](https://github.com/Balance0014/claude-code-when-to-clear) · [one-person-ai-company](https://github.com/Balance0014/one-person-ai-company) · [telegram-rug-checker](https://github.com/Balance0014/telegram-rug-checker)
