@@ -1,14 +1,14 @@
 # X Video Localization & Posting
 
+**An independent Codex skill that turns English videos you provide into polished Chinese editions for X, with clear credit to the original creator.** It's for anyone sharing English videos with Chinese-speaking readers on X. You get checked, natural translation; clean bilingual layout; an accurate opening hook; considered pacing and attribution; a verified export; synced SRT; and an editable X post draft.
+
 [中文说明](README.zh-CN.md) · [Real task case study](examples/马斯克访谈案例.md) · [Play the original layout demo](examples/layout-demo.mp4) · [Synced SRT example](examples/layout-demo.srt)
 
 ![Original layout demo: English in the source frame and Chinese beneath it](examples/layout-demo.png)
 
 The demo graphics, line of dialogue, and synthesized voice were made for this repository. It shows layout, attribution, and 1.2× speed; the text case study describes a real translation job.
 
-Every X-ready localized export must add a brief, accurate on-screen hook in the first 2–3 seconds. Do not skip it because the source already explains its topic in speech. Inspect the sample and final file to confirm the hook is present and does not cover the speaker, existing captions, logos, or attribution.
-
-An independent Codex skill for turning user-provided English videos into polished Chinese editions for X, with clear credit to the original creator: checked, natural translation; clean bilingual layout; an accurate opening hook; considered pacing and attribution; a verified export; synced SRT; and an editable X post draft. Localizing someone else's video does not make it original content: keep the source credit and follow the creator's permissions and X's rules. Codex checks and translates the content; the scripts help with transcription drafts, rendering, verification, and records. The skill is MIT licensed. Your preferences and job ledger stay outside this folder, so sharing the skill does not share your private history.
+Localizing someone else's video does not make it original content: keep the source credit and follow the creator's permissions and X's rules. Codex checks and translates the content; the scripts help with transcription drafts, rendering, verification, and records. The skill is MIT licensed. Your preferences and job ledger stay outside this folder, so sharing the skill does not share your private history.
 
 This skill never tries to evade platform content matching (for example with inaudible audio or invisible overlays). Those tricks are unreliable and do not make content original. Preserve clear audio and picture, accurate translation, and source attribution.
 
@@ -40,6 +40,8 @@ Attach a video or give its absolute path, then use a request such as:
 > Use `$video-translation-x-post` on `/absolute/path/input.mp4`. Make natural Chinese subtitles. Keep existing English captions if present and put Chinese below; if absent, use Chinese alone. Add `翻译：@yourhandle`, a short accurate opening hook, and a ready-to-post X summary. Use 1.2× only if speech and scene logic stay clear. Save the video and SRT to my Desktop. Do not post it for me.
 
 The agent should inspect the opening, middle, and ending frames before choosing a layout, read your local preferences, then show a short render sample before full export. You can override any saved preference in the request.
+
+Every X-ready localized export must add a brief, accurate on-screen hook in the first 2–3 seconds. Do not skip it because the source already explains its topic in speech. Inspect the sample and final file to confirm the hook is present and does not cover the speaker, existing captions, logos, or attribution.
 
 ## 2. Transcript and translation path
 
