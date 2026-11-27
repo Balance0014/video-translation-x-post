@@ -1,8 +1,8 @@
-# X Video Localization & Posting
+# X Video Localization & Posting: translate English videos to Chinese subtitles
 
 **An independent Codex skill that turns English videos you provide into polished Chinese editions for X, with clear credit to the original creator.** It's for anyone sharing English videos with Chinese-speaking readers on X. You get checked, natural translation; clean bilingual layout; an accurate opening hook; considered pacing and attribution; a verified export; synced SRT; and an editable X post draft.
 
-[中文说明](README.zh-CN.md) · [Real task case study](examples/马斯克访谈案例.md) · [Play the original layout demo](examples/layout-demo.mp4) · [Synced SRT example](examples/layout-demo.srt)
+[中文说明](README.zh-CN.md) · by [Balance Zhao](https://x.com/balance0014) · [Real task case study](examples/马斯克访谈案例.md) · [Play the original layout demo](examples/layout-demo.mp4) · [Synced SRT example](examples/layout-demo.srt)
 
 ![Original layout demo: English in the source frame and Chinese beneath it](examples/layout-demo.png)
 
@@ -110,6 +110,26 @@ python scripts/state.py record --entry-file work/ledger-entry.md
 
 If a process or temporary file was started for the job, end or remove it after the deliverable is verified. Keep reusable ASR caches only when they make future jobs faster.
 
+## FAQ
+
+**How do I translate an English video to Chinese subtitles?**  
+Give Codex the video and ask for Chinese subtitles. It uses an existing English transcript if there is one, or makes a draft with the local speech-recognition helper (`faster-whisper`), checks the draft against the audio, and translates it. `render.py` then burns the Chinese into the video and writes a synced SRT next to it.
+
+**Can it make bilingual English and Chinese subtitles?**  
+Yes. Choose `bilingual` when the video already has English on screen or you supply an English SRT; the Chinese goes underneath on a soft extension of the picture instead of a black bar. Choose `chinese-only` when there's no English text.
+
+**Does it dub the audio?**  
+No. It keeps the original voice and adds subtitles. It can speed the video up (1.2× in the examples) only if speech and scene logic stay clear, and the SRT is retimed to match.
+
+**Does it need an API key or a paid service?**  
+No paid transcription service. Speech recognition runs locally with `faster-whisper`, rendering with FFmpeg, and the translation is done by the Codex session you're already using.
+
+**Can I repost someone else's video this way?**  
+Translating a video doesn't make it yours. The skill keeps a visible credit to the original creator, and you still need the creator's permission and to follow X's rules. It never tries to get around platform content matching.
+
+**Which agent does it work with?**  
+It's written for Codex. The instructions are in `SKILL.md`; other agents haven't been tested.
+
 ## Troubleshooting
 
 - **No English text but `bilingual` chosen:** use `chinese-only`.
@@ -121,4 +141,13 @@ If a process or temporary file was started for the job, end or remove it after t
 
 ---
 
-**More from [Balance Zhao](https://github.com/Balance0014):** [Post-quantum blockchain map](https://github.com/Balance0014/post-quantum-blockchains) (open for submissions) · [claim-check](https://github.com/Balance0014/claude-code-claim-check) · [when-to-clear](https://github.com/Balance0014/claude-code-when-to-clear) · [one-person-ai-company](https://github.com/Balance0014/one-person-ai-company) · [telegram-rug-checker](https://github.com/Balance0014/telegram-rug-checker)
+<!-- more-from:start -->
+## More from Balance Zhao
+
+Open-source tools by [Balance Zhao](https://github.com/Balance0014), an AI and crypto creator who researches post-quantum blockchains. New tools are posted on [X @balance0014](https://x.com/balance0014).
+
+- **Crypto research:** [Post-quantum blockchain map](https://github.com/Balance0014/post-quantum-blockchains) · [Rug-pull and honeypot checker bot for Telegram](https://github.com/Balance0014/telegram-rug-checker) · [Bitcoin and economic cycle dashboard](https://github.com/Balance0014/cycle-board-public)
+- **Claude Code and AI agents:** [Claude Code Stop hook that checks "done" claims](https://github.com/Balance0014/claude-code-claim-check) · [Claude Code token usage report and /clear reminder](https://github.com/Balance0014/claude-code-when-to-clear) · [One-person AI company playbook](https://github.com/Balance0014/one-person-ai-company)
+- **AI video and content:** [Explainer video skill for coding agents](https://github.com/Balance0014/source-to-explainer-video) · [AI pet video storyboard skill](https://github.com/Balance0014/ai-pet-short-video-director) · **Translate English videos to Chinese subtitles** (this repo) · [Trending GitHub projects to X posts](https://github.com/Balance0014/github-to-x-posts)
+- **Finding users:** [Reddit lead finder Chrome extension](https://github.com/Balance0014/reddit-lead-finder)
+<!-- more-from:end -->
